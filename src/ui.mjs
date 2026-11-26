@@ -45,7 +45,7 @@ export const imageSpec = {
   tables: { alt: 'Table-level view of a New Century table tennis table', sources: [[780,520]] },
   hall: { alt: 'Blue tables set up across the academy training hall', sources: [[780,520]] },
   practice: { alt: 'A New Century coach leads a practice drill across the table', sources: [[820,540]] },
-  opening: { alt: 'A wide view of the Katong hall with players training', sources: [[880,590]] },
+  opening: { alt: 'Two lion dancers at the 2019 opening of the Katong training hall', sources: [[880,590]] },
 };
 
 export function createUI({ base = '', origin, preview = true }) {
