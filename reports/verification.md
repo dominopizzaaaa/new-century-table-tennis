@@ -37,6 +37,13 @@ The preview SEO audit fails the intentional `noindex, follow` crawlability check
 - Automated axe WCAG A/AA checks (including applicable 2.1/2.2 rules) found no violations on eight key templates at desktop and mobile sizes. No horizontal overflow on all 40 pages at 320 px. These are automated checks, not a full manual WCAG conformance assessment.
 - No test submissions, bookings, messages or payments were sent. No editor, member-only surface, CRM or admin account was accessed.
 
+## Motion revision
+
+- The homepage opens with two staggered title lines, a restrained photo settle, and a sweep in the academy’s gold. There is no loading screen; the hero image, links, and copy render with the page.
+- Cards and editorial sections reveal on their first scroll into view. Browsers with scroll-driven animation show a gold reading progress line. The layout sticks to native scrolling and the content remains present without JavaScript.
+- Supported browsers crossfade between native same-origin page navigations while keeping the header in place. Otherwise the destination can play its own short entrance. Back/forward stays native, and external booking, WhatsApp links and downloads are not intercepted.
+- Automated checks cover the entrance, card staggering and no repeat, native transition and scroll restoration, reduced motion and JavaScript-disabled navigation. Chromium and WebKit were used for the main motion checks. CSS and JavaScript both respect `prefers-reduced-motion`.
+
 ## Stakeholder test script
 
 1. **Parent on a phone:** Open the homepage, identify who the free trial is for, open its explanation, then follow the link to the existing Wix form. Stop before submitting.

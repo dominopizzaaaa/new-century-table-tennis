@@ -126,6 +126,82 @@ test('FAQ can expand and the facility dialog supports Escape, close button and f
   await page.close();
 });
 
+test('motion plays on entry, once per visible card, and on native document navigation', async () => {
+  const page = await browser.newPage({...contexts.desktop,reducedMotion:'no-preference'});
+  await page.addInitScript(() => {
+    window.transitionEvents = [];
+    addEventListener('pagereveal', ({viewTransition}) => {
+      window.transitionEvents.push(Boolean(viewTransition));
+      window.routeMotionFinished = viewTransition?.finished.catch(() => {});
+    });
+  });
+  await page.goto(pathTo('/'));
+  const headline = page.locator('.hero-line > span').first();
+  assert.equal(await headline.evaluate(el=>getComputedStyle(el).animationName),'motion-title');
+  assert.equal(await page.locator('.hero-visual img').evaluate(el=>getComputedStyle(el).opacity),'1');
+  await page.mouse.move(1,1);
+  const programs = page.locator('#programs .program');
+  await programs.first().scrollIntoViewIfNeeded();
+  const cardsAreAnimating = () => [...document.querySelectorAll('#programs .program')]
+    .every(el=>el.getAnimations().some(anim=>anim.id==='motion-reveal'));
+  await page.waitForFunction(cardsAreAnimating);
+  assert.deepEqual(await programs.evaluateAll(cards=>cards.map(el=>el.getAnimations().find(anim=>anim.id==='motion-reveal')?.effect.getTiming().delay)),[0,55,110]);
+  await programs.evaluateAll(cards=>Promise.all(cards.flatMap(el=>el.getAnimations().map(anim=>anim.finished))));
+  await page.evaluate(()=>scrollTo(0,0));
+  await programs.first().scrollIntoViewIfNeeded();
+  // Give the observer a rendering cycle without tying the test to a timeout.
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  assert.equal(await page.evaluate(cardsAreAnimating),false);
+  const savedScroll = await page.evaluate(()=>scrollY);
+  await page.waitForFunction(() => {
+    const bar = getComputedStyle(document.querySelector('.site-header'),'::after');
+    const scale = new DOMMatrixReadOnly(bar.transform).a;
+    return bar.animationName === 'motion-read' && scale > 0 && scale < 1;
+  });
+  // A real pointer click avoids Playwright's auto-scrolling on a sticky header.
+  const navLink = await page.locator('.desktop-nav').getByRole('link',{name:'Programs'}).boundingBox();
+  await page.mouse.click(navLink.x+navLink.width/2,navLink.y+navLink.height/2);
+  await page.waitForURL(pathTo('/programs'));
+  await page.waitForFunction(()=>window.transitionEvents.includes(true));
+  assert.equal(await page.locator('html').getAttribute('data-motion-path'),'transition');
+  await page.evaluate(()=>window.routeMotionFinished);
+  await page.goBack();
+  await page.waitForURL(pathTo('/'));
+  await page.evaluate(()=>window.routeMotionFinished);
+  await page.waitForFunction(before=>Math.abs(scrollY-before)<80,savedScroll,{timeout:5000});
+  assert.equal(await headline.evaluate(el=>getComputedStyle(el).animationName),'none');
+  await page.close();
+});
+
+test('reduced motion and disabled JavaScript retain content and native navigation', async () => {
+  const page = await browser.newPage({...contexts.mobile,reducedMotion:'reduce'});
+  await page.addInitScript(() => {
+    window.hadViewTransition = false;
+    addEventListener('pagereveal', ({viewTransition}) => { window.hadViewTransition = Boolean(viewTransition); });
+  });
+  await page.goto(pathTo('/'));
+  assert.equal(await page.locator('.hero-line > span').first().evaluate(el=>getComputedStyle(el).animationName),'none');
+  const progress = await page.locator('.site-header').evaluate(el=>getComputedStyle(el,'::after').animationName);
+  assert.equal(progress,'none');
+  await page.locator('#programs .program').first().scrollIntoViewIfNeeded();
+  assert.equal(await page.evaluate(()=>document.getAnimations().some(anim=>anim.id==='motion-reveal')),false);
+  await page.getByLabel('Navigation menu').click();
+  await page.getByRole('navigation',{name:'Mobile navigation'}).getByRole('link',{name:'Programs'}).click();
+  await page.waitForURL(pathTo('/programs'));
+  assert.equal(await page.evaluate(()=>window.hadViewTransition),false);
+  assert.equal(await page.locator('.inner-hero-copy').evaluate(el=>getComputedStyle(el).animationName),'none');
+  await page.close();
+
+  const staticPage = await browser.newPage({...contexts.desktop,javaScriptEnabled:false});
+  await staticPage.goto(pathTo('/'));
+  assert.ok(await staticPage.getByRole('heading',{level:1}).isVisible());
+  assert.equal(await staticPage.locator('#programs .program').first().evaluate(el=>getComputedStyle(el).opacity),'1');
+  await staticPage.locator('.desktop-nav').getByRole('link',{name:'Coaches'}).click();
+  await staticPage.waitForURL(pathTo('/head-coach-founder'));
+  assert.ok(await staticPage.getByRole('heading',{level:1,name:'Meet Zhu Mu'}).isVisible());
+  await staticPage.close();
+});
+
 test('key templates pass automated WCAG A/AA checks on desktop and mobile and fit 320px', async () => {
   const core=['/','/programs','/grouptraining-children-youth','/head-coach-founder','/training-facility','/faq','/how-to-contact-us','/grptraining-free-trial'];
   for (const [mode,settings] of Object.entries(contexts)) {
