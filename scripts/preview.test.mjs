@@ -57,7 +57,7 @@ test('legacy routes plus four new destinations resolve with unique titles, one H
       assert.doesNotMatch(markup,/<(?:input|iframe)\b|<form(?! method="dialog")/i);
     }
     const origin = new URL(res.url).origin;
-    for (const [,asset] of markup.matchAll(/(?:src|href)="(\/[^"#]+\.(?:webp|svg|css|js|woff2))"/g)) assets.add(`${origin}${asset}`);
+    for (const [,asset] of markup.matchAll(/(?:src|href)="(\/[^"#]+\.(?:webp|png|svg|css|js|woff2))"/g)) assets.add(`${origin}${asset}`);
   }));
   for(const asset of assets) assert.equal((await fetch(asset,{method:'HEAD'})).status,200,asset);
   assert.equal(titles.size,40);

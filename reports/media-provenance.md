@@ -1,9 +1,11 @@
 # Image provenance
 
-The redesign uses cropped exports of imagery already published by the academy on the original Wix website. It does not use stock or generated photos to depict the club. Use in the stakeholder preview does not establish additional reuse rights. The owner must confirm copyright, current appearance, and publication consent (especially when a child is identifiable) before rolling out or promoting this creative. The new paddle mark is a proposed visual identity, not a representation of trademark approval.
+The redesign uses cropped exports of imagery already published by the academy on the original Wix website. It does not use stock or generated photos to depict the club. Use in the stakeholder preview does not establish additional reuse rights. The owner must confirm copyright, current appearance, and publication consent (especially when a child is identifiable) before rolling out or promoting this creative. The black-and-gold brand revision retains the academy’s existing wordmark and favicon rather than introducing a new mark.
 
 | Asset | Original public media |
 |---|---|
+| `new-century-logo` | [Original academy wordmark](https://static.wixstatic.com/media/08c91e_3855d2fa01684bfda45676a427642ceb~mv2.png), cropped to remove empty margins |
+| `mark.png` | [Original favicon](https://static.wixstatic.com/media/6f6b65_33df6ba891954bba9f40b5fd65d41357~mv2.png) |
 | `hero` | [Original Wix asset](https://static.wixstatic.com/media/6f6b65_3cd932b76eb34ad4b434391da6f7ec9d~mv2.jpg) |
 | `coach` | [Original Wix asset](https://static.wixstatic.com/media/6f6b65_49f9869894964dc3888c4cf2bd5e3177~mv2.jpg) |
 | `junior` | [Original Wix asset](https://static.wixstatic.com/media/6f6b65_0ab6bf9394404ac0a65f3505bb7e5b87~mv2.jpg) |

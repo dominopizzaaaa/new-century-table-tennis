@@ -13,11 +13,11 @@
 | First visit | — | [Facility](../public/review/facility-desktop.jpg) · [Gallery](../public/review/facility-gallery.jpg) |
 | Conversion | — | [Junior trial, mobile](../public/review/trial-mobile.jpg) · [Contact, mobile](../public/review/contact-mobile.jpg) |
 
-Screenshots use Chromium with a 1× device scale, at 1440 px on desktop and iPhone 13 emulation at 390 px on mobile. The original homepage screenshots are the settled views, not the loading splash. The after captures are from the public Pages deployment.
+Screenshots use Chromium with a 1× device scale, at 1440 px on desktop and iPhone 13 emulation at 390 px on mobile. The original homepage screenshots are the settled views, not the loading splash. The after captures show the black-and-gold revision using the GitHub Pages build configuration.
 
 ## Lighthouse mobile lab samples
 
-Lighthouse 13.4.1, default mobile emulation and simulated throttling; one sample per URL. The baseline is the original production homepage. Other rows are the publicly hosted preview, not deeper Wix screens.
+Lighthouse 13.4.1, default mobile emulation and simulated throttling; one sample per URL. The baseline is the original production homepage. The remaining rows are measurements from the initial publicly hosted redesign, before the black-and-gold brand revision, not deeper Wix screens. The current revision was rechecked with the route, layout, keyboard and automated accessibility suite.
 
 | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT | Transfer |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
