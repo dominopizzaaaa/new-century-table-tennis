@@ -17,8 +17,8 @@ const handoffs = {
   '/children-youth-grp-register':'Open junior registration',
   '/adult-grptraining-reg':'Open adult registration',
   '/individual-training-reg':'Open the private lesson request',
-  '/table-rental-booking':'Open live table booking',
-  '/book-online':'Open the Wix booking calendar',
+  '/table-rental-booking':'Choose a rental option',
+  '/book-online':'Open Wix Book Online',
   '/2026-novdec-holidays-training-camp-reg':'Open camp registration',
   '/renewal-children-youth-grp':'Open junior renewal',
   '/term4-grplesson-reg':'Open Term 4 renewal',
@@ -92,6 +92,16 @@ test('mobile menu, keyboard navigation, and trial handoff work without submittin
   assert.equal(new URL(chat).origin,'https://wa.me');
   assert.equal(new URL(chat).pathname,'/6588591269');
   assert.deepEqual(errors,[]);
+  await page.close();
+});
+
+test('rental keeps the official WhatsApp request flow and championships link to official fixtures', async () => {
+  const page = await browser.newPage(contexts.desktop);
+  await page.goto(pathTo('/table-rental-booking'));
+  assert.match(await page.locator('main').innerText(), /checks availability before confirming/);
+  assert.equal(await page.getByRole('link',{name:'Choose a rental option',exact:true}).first().getAttribute('href'),`${official}/table-rental-booking`);
+  await page.goto(pathTo('/2026-nctt-championships'));
+  assert.equal(await page.getByRole('link',{name:'View match fixtures',exact:true}).getAttribute('href'),'https://nctt.vercel.app/competition/10');
   await page.close();
 });
 
