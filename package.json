@@ -1,0 +1,29 @@
+{
+  "name": "new-century-table-tennis-website",
+  "version": "1.0.0",
+  "description": "New Century Table Tennis Academy stakeholder redesign preview",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && node scripts/serve.mjs",
+    "test": "node --test scripts/preview.test.mjs",
+    "audit": "node scripts/audit.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dominopizzaaaa/new-century-table-tennis.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/dominopizzaaaa/new-century-table-tennis/issues"
+  },
+  "homepage": "https://github.com/dominopizzaaaa/new-century-table-tennis#readme",
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "lighthouse": "13.4.1",
+    "playwright": "1.64.1"
+  }
+}
